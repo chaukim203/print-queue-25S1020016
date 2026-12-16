@@ -39,7 +39,10 @@ def xem_hang_doi():
 
 
 
+
 def in_tiep():
+    global giay_con
+
     if not hang_doi:
         return -1
 
@@ -48,9 +51,18 @@ def in_tiep():
     if lenh["so_trang"] > giay_con:
         return -1
 
-    return 0
+    hang_doi.pop(0)
 
+    giay_con -= lenh["so_trang"]
 
+    tien_in = lenh["so_trang"] * GIA_TRANG
+
+    print(
+        f"In thanh cong: Ma SV {lenh['ma_sv']}, "
+        f"So trang: {lenh['so_trang']}"
+    )
+
+    return tien_in
 
 
 
